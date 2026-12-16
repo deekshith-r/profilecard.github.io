@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,11 +20,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>try{var t=localStorage.getItem('dr-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <style>
 @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 :root{--line:rgba(148,163,184,.16);--text:#e7eef8;--muted:#9aa8bd;--cyan:#38bdf8;--violet:#c084fc;--grad:linear-gradient(110deg,#38bdf8 0%,#818cf8 55%,#c084fc 100%)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px 16px;background:#060d1b;font-family:Inter,system-ui,sans-serif;color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px 16px;background:var(--bg,#060d1b);transition:background .4s;font-family:Inter,system-ui,sans-serif;color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none}
 .bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 16s ease-in-out infinite}
@@ -33,7 +34,7 @@ a{color:inherit;text-decoration:none}
 .bg i:nth-child(3){width:300px;height:300px;background:#0891b2;top:40%;left:55%;animation-delay:-10s;opacity:.35}
 .bg:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(148,163,184,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 70%)}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.1)}}
-.scene{position:relative;z-index:2;perspective:1400px;width:min(380px,92vw);aspect-ratio:380/560}
+.scene{position:relative;z-index:2;perspective:1400px;width:min(390px,92vw);aspect-ratio:390/730}
 .card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1);animation:enter 1.1s cubic-bezier(.2,.8,.2,1)}
 @keyframes enter{from{opacity:0;transform:translateY(40px) rotateX(18deg)}to{opacity:1;transform:none}}
 .scene.flipped .card{transform:rotateY(180deg)}
@@ -73,6 +74,41 @@ a{color:inherit;text-decoration:none}
 .back p{color:var(--muted);font-size:14px;margin-top:6px}
 .back .url{margin-top:14px;font-weight:600;font-size:14px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
 .back .btn{margin-top:22px;width:100%}
+
+.theme-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:16px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;flex:none}
+.theme-btn:hover{border-color:var(--cyan);transform:rotate(-12deg)}
+.theme-btn i{position:absolute;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.theme-btn .fa-sun{transform:translateY(130%);opacity:0;color:#f59e0b}
+.theme-btn .fa-moon{color:var(--indigo)}
+html[data-theme="light"] .theme-btn .fa-sun{transform:none;opacity:1}
+html[data-theme="light"] .theme-btn .fa-moon{transform:translateY(-130%);opacity:0}
+.nav-r{display:flex;align-items:center;gap:8px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+[hidden]{display:none!important}
+
+:root{--bg:#060d1b;--card:rgba(255,255,255,.05);--indigo:#818cf8}
+.topr{position:fixed;top:16px;right:16px;z-index:10}
+.hl{width:100%;display:grid;gap:8px;margin-top:16px;text-align:left}
+.hl div{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:12.5px;color:#cbd5e1}
+.hl i{color:var(--cyan);width:16px;text-align:center}
+.actions{grid-template-columns:1fr 1fr}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--text);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;z-index:20;transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+html[data-theme="light"]{--bg:#eef3fb;--line:rgba(15,23,42,.12);--text:#0f1b2d;--muted:#52627a;--cyan:#0284c7;--violet:#9333ea;--card:#fff;--indigo:#4f46e5}
+html[data-theme="light"] .face{background:linear-gradient(165deg,#ffffff 0%,#f3f6fc 55%,#eaf0fa 100%);box-shadow:0 30px 70px rgba(15,23,42,.18)}
+html[data-theme="light"] .cover:after{background:linear-gradient(180deg,transparent 40%,#ffffff)}
+html[data-theme="light"] .avatar span{background:#fff}
+html[data-theme="light"] .role{color:#1e293b}
+html[data-theme="light"] .focus span{color:#075985;background:rgba(2,132,199,.08)}
+html[data-theme="light"] .social a,html[data-theme="light"] .btn,html[data-theme="light"] .hl div,html[data-theme="light"] .back .url{background:#fff;color:#1e293b}
+html[data-theme="light"] .btn.primary{background:var(--grad);color:#fff;border:0}
+.front>*{flex-shrink:0}
+.social{flex-wrap:nowrap;gap:7px;margin-top:16px}
+.social a{width:38px;height:38px;font-size:15px}
+.front .btn{padding:11px}
+html[data-theme="light"] .bg i{opacity:.18}
+html[data-theme="light"] .qr{box-shadow:0 0 0 6px rgba(2,132,199,.12),0 20px 40px rgba(15,23,42,.15)}
+
 .hint{position:relative;z-index:2;color:var(--muted);font-size:13px;display:flex;gap:8px;align-items:center}
 @media(max-height:640px){.scene{width:min(330px,92vw)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -80,6 +116,7 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="topr"><button class="theme-btn" id="themeBtn" aria-label="Toggle light and dark theme" title="Toggle theme"><i class="fa-solid fa-moon"></i><i class="fa-solid fa-sun"></i></button></div>
 <div class="scene" id="scene">
  <div class="card" id="card">
   <div class="face front">
@@ -94,16 +131,21 @@ a{color:inherit;text-decoration:none}
    <div class="role">Assistant Professor, Information Science &amp; Engineering</div>
    <div class="org"><i class="fa-solid fa-building-columns"></i> GM University, Davanagere</div>
    <div class="focus"><span>Edge AI</span><span>Deep Learning</span><span>Data Engineering</span><span>Computer Networks</span></div>
+   <div class="hl"><div><i class="fa-solid fa-file-lines"></i>Publications: IJERT 2026, IEEE HORA 2024</div><div><i class="fa-solid fa-graduation-cap"></i>M.Tech Data Engineering, GM University</div><div><i class="fa-solid fa-envelope"></i>deekshithr.fet.scst@gmu.ac.in</div></div>
    <div class="social">
     <a href="https://deekshith-r.github.io/" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
     <a href="https://www.linkedin.com/in/deekshith-r-008176207/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://github.com/deekshith-r" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
     <a href="https://doi.org/10.5281/zenodo.24305974" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
-    <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="mailto:deekshithr.fet.scst@gmu.ac.in" aria-label="University email"><i class="fa-solid fa-building-columns"></i></a>
+    <a href="mailto:deekshithr2002@gmail.com" aria-label="Personal email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://deekshith-r.github.io/Projects/" aria-label="Projects"><i class="fa-solid fa-layer-group"></i></a>
    </div>
-   <div class="actions" style="margin-top:22px">
-    <a class="btn primary" href="https://www.linkedin.com/in/deekshith-r-008176207/"><i class="fa-brands fa-linkedin-in"></i> Connect</a>
-    <a class="btn" href="mailto:deekshithr2002@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+   <div class="actions" style="margin-top:18px">
+    <button class="btn primary" id="save"><i class="fa-solid fa-address-card"></i> Save contact</button>
+    <button class="btn" id="share"><i class="fa-solid fa-share-nodes"></i> Share</button>
+    <a class="btn" href="https://www.linkedin.com/in/deekshith-r-008176207/"><i class="fa-brands fa-linkedin-in"></i> Connect</a>
+    <a class="btn" href="mailto:deekshithr.fet.scst@gmu.ac.in"><i class="fa-solid fa-envelope"></i> Email</a>
    </div>
    <div class="sheen"></div>
   </div>
@@ -117,9 +159,21 @@ a{color:inherit;text-decoration:none}
   </div>
  </div>
 </div>
-<div class="hint"><i class="fa-solid fa-qrcode"></i> Tap the QR button to flip the card</div>
+<div class="hint"><i class="fa-solid fa-address-card"></i> Save contact adds me to your phone in one tap. The QR button flips the card.</div>
 <script>
 (function(){
+
+(function(){var root=document.documentElement,b=document.getElementById('themeBtn');if(!b)return;
+function set(t){root.dataset.theme=t;try{localStorage.setItem('dr-theme',t)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f4f7fc':'#060d1b';document.dispatchEvent(new CustomEvent('themechange',{detail:t}))}
+if(root.dataset.theme==='light')set('light');
+b.addEventListener('click',function(){var next=root.dataset.theme==='light'?'dark':'light';if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){set(next);return}
+var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+document.startViewTransition(function(){set(next)}).ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();
+
+function toast(m){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+document.getElementById('save').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/deekshith-r-008176207/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','END:VCARD'].join('\r\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Deekshith-R.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast('Contact card downloaded')});
+document.getElementById('share').addEventListener('click',function(){var d={title:'Deekshith R | Digital Profile Card',text:'Assistant Professor, Information Science & Engineering, GM University',url:location.href};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){toast('Link copied')})});
 var scene=document.getElementById('scene'),card=document.getElementById('card');
 var flipping=false;function flip(on){flipping=true;card.style.transition='';card.style.transform='';scene.classList.toggle('flipped',on);setTimeout(function(){flipping=false},950)}
 document.getElementById('toQR').addEventListener('click',function(){flip(true)});
