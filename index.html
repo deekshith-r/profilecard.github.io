@@ -136,7 +136,7 @@ html[data-theme="light"] .qr{box-shadow:0 0 0 6px rgba(2,132,199,.12),0 20px 40p
    <div class="hl"><div><i class="fa-solid fa-file-lines"></i>Publications: IJERT 2026, IEEE HORA 2024</div><div><i class="fa-solid fa-graduation-cap"></i>M.Tech Data Engineering, GM University</div><div><i class="fa-solid fa-envelope"></i>deekshithr.fet.scst@gmu.ac.in</div></div>
    <div class="social">
     <a href="https://deekshith-r.github.io/" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
-    <a href="https://www.linkedin.com/in/deekshith-r-008176207/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://www.linkedin.com/in/r-deekshith/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://github.com/deekshith-r" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
     <a href="https://doi.org/10.5281/zenodo.24305974" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
     <a href="mailto:deekshithr.fet.scst@gmu.ac.in" aria-label="University email"><i class="fa-solid fa-building-columns"></i></a>
@@ -146,7 +146,7 @@ html[data-theme="light"] .qr{box-shadow:0 0 0 6px rgba(2,132,199,.12),0 20px 40p
    <div class="actions" style="margin-top:18px">
     <button class="btn primary" id="save"><i class="fa-solid fa-address-card"></i> Save contact</button>
     <button class="btn" id="share"><i class="fa-solid fa-share-nodes"></i> Share</button>
-    <a class="btn" href="https://www.linkedin.com/in/deekshith-r-008176207/"><i class="fa-brands fa-linkedin-in"></i> Connect</a>
+    <a class="btn" href="https://www.linkedin.com/in/r-deekshith/"><i class="fa-brands fa-linkedin-in"></i> Connect</a>
     <a class="btn" href="mailto:deekshithr.fet.scst@gmu.ac.in"><i class="fa-solid fa-envelope"></i> Email</a>
    </div>
    <div class="sheen"></div>
@@ -173,7 +173,7 @@ var r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.h
 document.startViewTransition(function(){set(next)}).ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:650,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})})})})();
 
 function toast(m){var t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
-document.getElementById('save').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/deekshith-r-008176207/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','END:VCARD'].join('\r\n');
+document.getElementById('save').addEventListener('click',function(){var v=['BEGIN:VCARD','VERSION:3.0','N:R;Deekshith;;;','FN:Deekshith R','TITLE:Assistant Professor','ORG:GM University;Department of Information Science and Engineering','EMAIL;TYPE=WORK:deekshithr.fet.scst@gmu.ac.in','EMAIL;TYPE=HOME:deekshithr2002@gmail.com','URL:https://deekshith-r.github.io/','URL:https://www.linkedin.com/in/r-deekshith/','ADR;TYPE=WORK:;;GM University;Davanagere;Karnataka;;India','END:VCARD'].join('\r\n');
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Deekshith-R.vcf';document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500);toast('Contact card downloaded')});
 document.getElementById('share').addEventListener('click',function(){var d={title:'Deekshith R | Digital Profile Card',text:'Assistant Professor, Information Science & Engineering, GM University',url:location.href};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(function(){toast('Link copied')})});
 var scene=document.getElementById('scene'),card=document.getElementById('card');
