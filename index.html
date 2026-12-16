@@ -1,50 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="stylesheet" href="./style.css">
-    <title>Profile Card</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deekshith R | Profile Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0d2440,#16365c);font-family:Inter,sans-serif;padding:20px}
+.card{width:360px;max-width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+.top{height:96px;background:linear-gradient(135deg,#0d2440,#c9973b)}
+.mono{width:112px;height:112px;margin:-56px auto 0;border-radius:50%;background:#0d2440;border:5px solid #fff;display:grid;place-items:center;font-family:'Playfair Display',serif;font-size:40px;color:#c9973b}
+h1{font-family:'Playfair Display',serif;font-size:26px;color:#0d2440;margin-top:14px}
+.role{color:#16365c;font-weight:600;font-size:14.5px;margin-top:6px}
+.org{color:#5b6776;font-size:13.5px;margin-top:4px}
+.focus{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:16px 22px 0}
+.focus span{font-size:12px;background:#eef2f7;color:#16365c;border-radius:20px;padding:4px 10px}
+.social{display:flex;justify-content:center;gap:10px;margin:20px 0}
+.social a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #e3e8ef;color:#0d2440;font-size:16px;text-decoration:none;transition:.2s}
+.social a:hover{background:#c9973b;color:#fff;border-color:#c9973b}
+.actions{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e3e8ef}
+.actions a{padding:15px;font-weight:600;font-size:14px;text-decoration:none;color:#0d2440}
+.actions a:first-child{border-right:1px solid #e3e8ef}
+.actions a:hover{background:#f6f8fb}
+</style>
 </head>
 <body>
-    <div class="profile-container">
-        <div class="img-container">
-            <img src="./images/em1.jpeg" alt="profile image">
-        </div>
-        <p class="info full-name">Deekshith R</p>
-        <p class="info role">
-            <i class="fas fa-star"></i>
-            UI/UX Designer
-        </p>
-        <p class="info place">
-            <i class="fas fa-map-marker-alt"></i>
-            Chitradurga, Karnataka
-        </p>
-
-        
-        <div class="social-container">
-            <button onclick="document.location='https://deekshith-r.github.io/'"class="github">
-                <i class="fab fa-discourse"></i>
-            </button>
-            <button onclick="document.location='https://www.hackerrank.com/deekshithr2002'" class="hackerrank" >
-                <i class="fab fa-hackerrank"></i>
-            </button>
-            <button onclick="document.location='https://www.linkedin.com/in/deekshith-r-008176207/'"class="linkedin">
-                <i class="fab fa-linkedin-in"></i>
-            </button>
-            <button onclick="document.location='https://www.instagram.com/d_b__official/'"class="instagram">
-                <i class="fab fa-instagram"></i>
-            </button>
-            <button onclick="document.location='https://github.com/deekshith-r'"class="github">
-                <i class="fab fa-github"></i>
-            </button>           
-        </div>
-
-        <button onclick="document.location='https://www.linkedin.com/in/deekshith-r-008176207/'"class="action">Follow</button>
-        <button onclick="document.location='https://www.linkedin.com/in/deekshith-r-008176207/'"class="action message">Message</button>
-    </div>
-    
+<div class="card">
+ <div class="top"></div>
+ <div class="mono">DR</div>
+ <h1>Deekshith R</h1>
+ <div class="role">Assistant Professor, Information Science &amp; Engineering</div>
+ <div class="org"><i class="fa-solid fa-location-dot"></i> GM University, Davanagere</div>
+ <div class="focus"><span>Edge AI</span><span>Deep Learning</span><span>Data Engineering</span><span>Computer Networks</span></div>
+ <div class="social">
+  <a href="https://deekshith-r.github.io/" aria-label="Website"><i class="fa-solid fa-globe"></i></a>
+  <a href="https://www.linkedin.com/in/deekshith-r-008176207/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+  <a href="https://github.com/deekshith-r" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+  <a href="https://doi.org/10.5281/zenodo.24305974" aria-label="Publication"><i class="fa-solid fa-book-open"></i></a>
+  <a href="mailto:deekshithr2002@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+ </div>
+ <div class="actions">
+  <a href="https://www.linkedin.com/in/deekshith-r-008176207/">Connect</a>
+  <a href="mailto:deekshithr2002@gmail.com">Email</a>
+ </div>
+</div>
 </body>
 </html>
